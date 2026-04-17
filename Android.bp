@@ -64,6 +64,9 @@ cc_defaults {
         "-fno-strict-overflow",
         "-fvisibility=hidden",
     ],
+    shared_libs: [
+        "liblog",
+    ],
 }
 
 cc_library {
@@ -154,6 +157,11 @@ cc_library {
             ],
         },
     },
+    arch: {
+        x86_64: {
+            enabled: false,
+        },
+    },
     whole_static_libs: [
         "lfi-verifier",
         "liblfi-core-s",
@@ -183,6 +191,11 @@ cc_binary {
     static_libs: [
         "liblfi",
     ],
+    arch: {
+        x86_64: {
+            enabled: false,
+        },
+    },
 }
 
 cc_binary {
@@ -195,4 +208,9 @@ cc_binary {
     static_libs: [
         "liblfi",
     ],
+    arch: {
+        x86_64: {
+            enabled: false,
+        },
+    },
 }
