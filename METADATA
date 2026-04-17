@@ -8,14 +8,14 @@ third_party {
   license_type: NOTICE
   last_upgrade_date {
     year: 2026
-    month: 3
-    day: 12
+    month: 4
+    day: 17
   }
   homepage: "https://github.com/lfi-project/lfi-runtime"
   identifier {
     type: "Git"
     value: "https://github.com/lfi-project/lfi-runtime"
-    version: "dbe02592c0e860ffce90bbe76a7c1a2f37ef6750"
+    version: "755962cb5e619cca002147c5925d29c9b9e293cd"
     primary_source: true
   }
 }
