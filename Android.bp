@@ -81,7 +81,8 @@ cc_library {
         "core/error.c",
         "core/extalloc.c",
         "core/log.c",
-        "core/mmap.c",
+        "core/mmap/mmap.cpp",
+        "core/mmap/mmap_c.cpp",
         "core/trampoline.c",
         "linux/buf.c",
         "linux/cwalk.c",
@@ -101,8 +102,6 @@ cc_library {
         "linux/sys/sys_exit.c",
         "linux/sys/sys_exit_group.c",
         "linux/sys/sys_lfi_pause.c",
-        "linux/sys/sys_mmap.c",
-        "linux/sys/sys_munmap.c",
         "linux/sys/sys_none.c",
         "linux/thread.c",
         "linux/trampoline.c",
@@ -121,6 +120,9 @@ cc_library {
         "-DHAVE_SYS_GETDENTS64",
         "-DHAVE_SYS_MEMFD_CREATE",
         "-DSYS_MINIMAL",
+        "-DCTXREG",
+        "-DCTXREG_CTX_OFFSET=8",
+        "-DCTXREG_TP_OFFSET=16",
     ],
     target: {
         android_arm64: {
@@ -157,11 +159,6 @@ cc_library {
             ],
         },
     },
-    arch: {
-        x86_64: {
-            enabled: false,
-        },
-    },
     whole_static_libs: [
         "lfi-verifier",
         "liblfi-core-s",
@@ -191,11 +188,6 @@ cc_binary {
     static_libs: [
         "liblfi",
     ],
-    arch: {
-        x86_64: {
-            enabled: false,
-        },
-    },
 }
 
 cc_binary {
@@ -208,9 +200,4 @@ cc_binary {
     static_libs: [
         "liblfi",
     ],
-    arch: {
-        x86_64: {
-            enabled: false,
-        },
-    },
 }

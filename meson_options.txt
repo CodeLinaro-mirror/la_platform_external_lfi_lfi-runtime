@@ -3,6 +3,16 @@ option('enable_linux',
   value: true,
   description: 'enable the Linux emulator (requires Linux)')
 
+option('enable_sbox',
+  type: 'boolean',
+  value: true,
+  description: 'build the sbox library (LFI + passthrough backends)')
+
+option('enable_examples',
+  type: 'boolean',
+  value: true,
+  description: 'build the sbox examples')
+
 option('max_futexes',
   type: 'integer',
   min: 1,
@@ -64,7 +74,7 @@ option('sys_minimal',
 
 option('ctxreg',
   type: 'boolean',
-  value: false,
+  value: true,
   description: 'enable context register (x25 on arm64, r15 on x64) for storing runtime context')
 
 option('ctxreg_ctx_offset',

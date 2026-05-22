@@ -210,6 +210,15 @@ lfi_box_ptrvalid(struct LFIBox *box, lfiptr addr);
 bool
 lfi_box_bufvalid(struct LFIBox *box, lfiptr addr, size_t size);
 
+// Returns the length (not including the terminator) of the null-terminated
+// string at `addr`, scanning at most `max` characters. The scan is also
+// bounded by the end of the sandbox, so it cannot read past the box even
+// if `max` is larger than the remaining sandbox space. Returns SIZE_MAX
+// if `addr` is not a valid sandbox pointer or if no null terminator is
+// found within the scan limit.
+size_t
+lfi_box_strnlen(struct LFIBox *box, lfiptr addr, size_t max);
+
 // Copies data out from the given sandbox location.
 void *
 lfi_box_copyfm(struct LFIBox *box, void *dst, lfiptr src, size_t size);
@@ -299,6 +308,12 @@ lfi_ctx_set_tp(struct LFIContext *ctx, uint64_t tp);
 void
 lfi_ctx_regs_init(struct LFIContext *ctx);
 
+// Sets the CTXREG register and ctxreg-array's ctx slot at this ctx. Used after
+// copying registers from another ctx (e.g., in clone) to undo the inherited
+// CTXREG pointing at the source ctx.
+void
+lfi_ctx_regs_relink_ctxreg(struct LFIContext *ctx);
+
 // Causes the sandbox context to exit with a given exit code.
 void
 lfi_ctx_exit(struct LFIContext *ctx, int code);
@@ -373,6 +388,13 @@ struct LFIInvokeInfo {
 
 extern lfi_thread_local struct LFIInvokeInfo lfi_invoke_info __asm__(
     "lfi_invoke_info");
+
+// Sets the thread-local lfi_invoke_info. Provided as a function so that
+// callers do not have to access the thread-local directly; in C++ this
+// avoids a compiler-generated thread_local wrapper at the call site.
+void
+lfi_set_invoke_info(struct LFIContext **ctx, lfiptr targetfn,
+    struct LFIBox *box);
 
 // Direct trampoline that loads arguments/return values from the struct
 // LFIContext that is used in the invocation.

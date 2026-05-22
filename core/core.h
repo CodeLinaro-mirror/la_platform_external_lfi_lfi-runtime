@@ -6,10 +6,16 @@
 #include "lfi_core.h"
 #include "lfiv.h"
 #include "log.h"
-#include "mmap.h"
+#include "mmap/mmap_c.h"
 
 #include <signal.h>
+#if defined(__APPLE__)
+#ifndef thread_local
+#define thread_local _Thread_local
+#endif
+#else
 #include <threads.h>
+#endif
 
 #define EXPORT __attribute__((visibility("default")))
 
@@ -36,7 +42,7 @@ struct LFIBox {
     lfiptr max_exec; // Largest valid executable address
 
     // Memory mapper object from libmmap.
-    struct MMAddrSpace mm;
+    struct MMapAddrSpace *mm;
 
     // Pointer to the page at the start of the sandbox holding runtime call
     // entrypoints.
