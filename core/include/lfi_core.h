@@ -56,11 +56,6 @@ struct LFIOptions {
     // sure that signal handlers use SA_ONSTACK. If this option is enabled,
     // the user is also responsible for creating an alternate signal stack.
     bool no_init_sigaltstack;
-
-    // Do not map runtime calls in the sandbox's null page. This option
-    // disables compatibility with old rewriters, and in a future version will
-    // become true by default.
-    bool no_rtcall_nullpage;
 };
 
 struct LFIBoxInfo {
@@ -378,6 +373,7 @@ struct LFIInvokeInfo {
     struct LFIContext **ctx;
     lfiptr targetfn;
     struct LFIBox *box;
+    uintptr_t gs_base;
 };
 
 #ifdef __cplusplus
@@ -402,7 +398,7 @@ void
 lfi_trampoline_struct(void) __asm__("lfi_trampoline_struct");
 
 void
-lfi_clone(struct LFIBox *box, struct LFIContext **ctxp);
+lfi_clone(struct LFIBox *box, struct LFIContext **ctxp) __asm__("lfi_clone");
 
 #define LFI_X(x, y)  x##y
 #define LFI_XX(x, y) LFI_X(x, y)
@@ -411,11 +407,9 @@ lfi_clone(struct LFIBox *box, struct LFIContext **ctxp);
     __extension__({                                                 \
         ret_type LFI_XX(__lfi_trampoline, name)                     \
             args __asm__("lfi_trampoline");                         \
-        lfi_invoke_info = (struct LFIInvokeInfo) {                  \
-            .ctx = ctxp,                                            \
-            .targetfn = fn,                                         \
-            .box = box_,                                            \
-        };                                                          \
+        lfi_invoke_info.ctx = ctxp;                                 \
+        lfi_invoke_info.targetfn = fn;                              \
+        lfi_invoke_info.box = box_;                                 \
         LFI_XX(__lfi_trampoline, name)(__VA_ARGS__);                \
     })
 
