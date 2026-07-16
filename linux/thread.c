@@ -170,11 +170,12 @@ stack_init(struct LFILinuxThread *t, int argc, const char **argv,
         (struct Auxv) { LINUX_AT_NULL, 0 },
     };
 
-    uint64_t box_argc = argc;
+    uint64_t box_argc = nargv;
     // Calculate where the sp should go (enough space from rand_start to store
     // argc/argv/envp/auxv).
     lfiptr stack_start = rand_start - sizeof(box_argc) - sizeof(box_argv) -
         sizeof(box_envp) - sizeof(auxv);
+    stack_start = truncp(stack_start, 16);
     // Copy each item onto the stack.
     lfiptr next = lfi_box_copyto(box, stack_start, &box_argc,
                       sizeof(box_argc)) +
