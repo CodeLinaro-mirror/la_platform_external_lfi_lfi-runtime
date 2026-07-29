@@ -9,13 +9,13 @@ third_party {
   last_upgrade_date {
     year: 2026
     month: 7
-    day: 15
+    day: 28
   }
   homepage: "https://github.com/lfi-project/lfi-runtime"
   identifier {
     type: "Git"
     value: "https://github.com/lfi-project/lfi-runtime"
-    version: "a277d31e01ccf6967e930d3288cc2d5fa7feada1"
+    version: "84db4826d299730039403daf37fad54a075f0ca2"
     primary_source: true
   }
 }
